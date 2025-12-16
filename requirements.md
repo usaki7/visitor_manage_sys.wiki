@@ -1,4 +1,4 @@
-# Requirement in safety inspection(modele)
+# Requirement in safety inspection(module)
 ## Background
 实现现场inspector在微信小程序进行安全检查，填写checklist，上报部门管理员审核
 ## Role Architecture
