@@ -10,7 +10,6 @@
 | role | ENUM('inspector', 'admin') | NOT NULL | 用户角色（检查员/管理员） | 
 | department_id | INT | NOT NULL, FOREIGN KEY (department_id) REFERENCES departments(id) | 所属部门ID | 
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 | 
-| updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
 
 3.2. departments 表
 
@@ -18,8 +17,6 @@
 | :--- | :--- | :--- | :--- | 
 | id | INT | PRIMARY KEY AUTO_INCREMENT | 部门ID | 
 | name | VARCHAR(255) | NOT NULL | 部门名称 | 
-| created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 | 
-| updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
 
 3.3. projects 表
 
@@ -27,7 +24,6 @@
 | :--- | :--- | :--- | :--- | 
 | id | INT | PRIMARY KEY AUTO_INCREMENT | 项目ID | 
 | name | VARCHAR(255) | NOT NULL | 项目名称 | 
-| description | TEXT | | 项目描述 | 
 | created_by | INT | NOT NULL, FOREIGN KEY (created_by) REFERENCES users(id) | 创建者ID（管理员） | 
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 | 
 | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
@@ -37,8 +33,6 @@
 | 字段名 | 数据类型 | 约束 | 描述 | 
 | :--- | :--- | :--- | :--- | 
 | id | INT | PRIMARY KEY AUTO_INCREMENT | 检查表ID | 
-| title | VARCHAR(255) | NOT NULL | 检查表标题 | 
-| description | TEXT | | 检查表描述 | 
 | project_id | INT | NOT NULL, FOREIGN KEY (project_id) REFERENCES projects(id) | 所属项目ID | 
 | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 | 
 | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
