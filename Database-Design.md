@@ -1,4 +1,5 @@
-safety inspection 数据表设计
+# safety inspection 数据表设计
+
 3.1. users 表
 | 字段名 | 数据类型 | 约束 | 描述 | | :--- | :--- | :--- | :--- | | id | INT | PRIMARY KEY AUTO_INCREMENT | 用户ID | | username | VARCHAR(255) | NOT NULL | 用户名 | | password_hash | VARCHAR(255) | NOT NULL | 密码哈希值 | | role | ENUM('inspector', 'admin') | NOT NULL | 用户角色（检查员/管理员） | | department_id | INT | NOT NULL, FOREIGN KEY (department_id) REFERENCES departments(id) | 所属部门ID | | created_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP | 创建时间 | | updated_at | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP | 更新时间 |
 
